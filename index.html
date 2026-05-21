@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sonal Khetkar | Data Science Portfolio</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0f172a;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    ::selection{
+      background:#00f5d4;
+      color:#000;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar{
+      width:8px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#00f5d4;
+      border-radius:10px;
+    }
+
+    /* Background Glow */
+    body::before{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:rgba(0,245,212,0.08);
+      filter:blur(120px);
+      top:-100px;
+      left:-100px;
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:400px;
+      height:400px;
+      background:rgba(99,102,241,0.1);
+      filter:blur(120px);
+      bottom:-100px;
+      right:-100px;
+      z-index:-1;
+    }
+
+    section{
+      padding:80px 10%;
+    }
+
+    .section-title{
+      font-size:40px;
+      margin-bottom:50px;
+      text-align:center;
+      color:#00f5d4;
+      position:relative;
+    }
+
+    .section-title::after{
+      content:'';
+      width:80px;
+      height:4px;
+      background:#00f5d4;
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:-10px;
+      border-radius:10px;
+    }
+
+    /* Navbar */
+    nav{
+      width:100%;
+      padding:20px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      left:0;
+      background:rgba(15,23,42,0.8);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    nav h2{
+      color:#00f5d4;
+      font-size:28px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#fff;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#00f5d4;
+    }
+
+    /* Hero */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      animation:fadeInLeft 1s ease;
+    }
+
+    .hero-text h1{
+      font-size:60px;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .hero-text h1 span{
+      color:#00f5d4;
+    }
+
+    .hero-text h3{
+      font-size:28px;
+      color:#cbd5e1;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      color:#94a3b8;
+      line-height:1.8;
+      margin-bottom:30px;
+      max-width:600px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 30px;
+      background:#00f5d4;
+      color:#000;
+      border-radius:40px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      box-shadow:0 0 20px rgba(0,245,212,0.4);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 30px rgba(0,245,212,0.8);
+    }
+
+    .hero-card{
+      flex:1;
+      display:flex;
+      justify-content:center;
+      animation:fadeInRight 1s ease;
+    }
+
+    .glass-card{
+      width:320px;
+      padding:40px;
+      border-radius:25px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(12px);
+      text-align:center;
+      transition:0.4s;
+    }
+
+    .glass-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(0,245,212,0.2);
+    }
+
+    .glass-card h2{
+      color:#00f5d4;
+      margin-bottom:15px;
+    }
+
+    .glass-card p{
+      color:#cbd5e1;
+      line-height:1.8;
+    }
+
+    /* Skills */
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:25px;
+    }
+
+    .skill-box{
+      background:#111827;
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      transition:0.4s;
+      border:1px solid transparent;
+    }
+
+    .skill-box:hover{
+      transform:translateY(-10px);
+      border-color:#00f5d4;
+      box-shadow:0 0 25px rgba(0,245,212,0.15);
+    }
+
+    .skill-box h3{
+      margin-top:15px;
+      color:#00f5d4;
+    }
+
+    .skill-box p{
+      margin-top:10px;
+      color:#94a3b8;
+      font-size:14px;
+    }
+
+    /* Projects */
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .project-card{
+      background:#111827;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(0,245,212,0.2);
+    }
+
+    .project-content{
+      padding:25px;
+    }
+
+    .project-content h3{
+      color:#00f5d4;
+      margin-bottom:15px;
+    }
+
+    .project-content p{
+      color:#cbd5e1;
+      line-height:1.7;
+      margin-bottom:20px;
+    }
+
+    .project-btn{
+      text-decoration:none;
+      color:#00f5d4;
+      font-weight:600;
+    }
+
+    /* Contact */
+    .contact-box{
+      max-width:700px;
+      margin:auto;
+      background:#111827;
+      padding:40px;
+      border-radius:25px;
+      text-align:center;
+    }
+
+    .contact-box p{
+      color:#cbd5e1;
+      margin:15px 0;
+      line-height:1.8;
+    }
+
+    .socials{
+      margin-top:25px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .socials a{
+      text-decoration:none;
+      color:#fff;
+      padding:12px 20px;
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:40px;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      background:#00f5d4;
+      color:#000;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      color:#94a3b8;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Animations */
+    @keyframes fadeInLeft{
+      from{
+        opacity:0;
+        transform:translateX(-50px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight{
+      from{
+        opacity:0;
+        transform:translateX(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateX(0);
+      }
+    }
+
+    /* Responsive */
+    @media(max-width:900px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+        padding-top:100px;
+      }
+
+      .hero-text h1{
+        font-size:42px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h2>Sonal.</h2>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+      <h1>Hi, I'm <span>Sonal Khetkar</span></h1>
+
+      <h3>Data Science Fresher</h3>
+
+      <p>
+        Passionate about Data Science, Machine Learning, and Business Intelligence.
+        I enjoy transforming raw data into meaningful insights using Python,
+        SQL, Power BI, Tableau, and Machine Learning techniques.
+      </p>
+
+      <a href="#" class="btn">Download Resume</a>
+    </div>
+
+    <div class="hero-card">
+      <div class="glass-card">
+        <h2>About Me</h2>
+
+        <p>
+          Aspiring Data Scientist with strong analytical thinking and
+          problem-solving skills. Focused on building impactful data-driven
+          solutions and continuously learning modern technologies.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="skills-grid">
+
+      <div class="skill-box">
+        <h3>Python</h3>
+        <p>Data Analysis, Automation, Visualization & ML Development.</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Machine Learning</h3>
+        <p>Model Building, Prediction, Classification & Data Processing.</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>SQL</h3>
+        <p>Database Management, Queries, Data Extraction & Analysis.</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Power BI</h3>
+        <p>Interactive Dashboards, Reporting & Business Insights.</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Tableau</h3>
+        <p>Data Visualization & Advanced Analytics Reporting.</p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Excel</h3>
+        <p>Data Cleaning, Pivot Tables, Charts & Advanced Functions.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects">
+
+      <div class="project-card">
+        <div class="project-content">
+          <h3>Sales Dashboard Analysis</h3>
+
+          <p>
+            Built an interactive sales dashboard using Power BI to track KPIs,
+            revenue trends, and customer insights for business decision-making.
+          </p>
+
+          <a href="#" class="project-btn">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-content">
+          <h3>Customer Churn Prediction</h3>
+
+          <p>
+            Developed a Machine Learning model using Python to predict customer
+            churn and improve customer retention strategies.
+          </p>
+
+          <a href="#" class="project-btn">View Project →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-content">
+          <h3>SQL Data Analysis</h3>
+
+          <p>
+            Performed advanced SQL queries to analyze business datasets,
+            generate reports, and uncover actionable insights.
+          </p>
+
+          <a href="#" class="project-btn">View Project →</a>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="contact-box">
+
+      <p>
+        I am actively looking for opportunities in Data Science,
+        Business Intelligence, and Data Analytics.
+      </p>
+
+      <p>
+        Let's connect and collaborate on exciting projects.
+      </p>
+
+      <div class="socials">
+        <a href="#">LinkedIn</a>
+        <a href="#">GitHub</a>
+        <a href="#">Email</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 Sonal Khetkar | Data Science Portfolio
+  </footer>
+
+</body>
+</html>
